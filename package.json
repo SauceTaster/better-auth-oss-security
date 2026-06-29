@@ -1,0 +1,19 @@
+{
+  "name": "better-auth-oss-security",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Open-source replacements for Better Auth's paid Infrastructure security plugins (audit logs + Sentinel), with first-class OpenTelemetry export.",
+  "license": "(MIT OR Apache-2.0)",
+  "type": "module",
+  "packageManager": "pnpm@11.1.1",
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/*\" run build",
+    "test": "pnpm -r --filter \"./packages/*\" run test",
+    "typecheck": "pnpm -r --filter \"./packages/*\" run typecheck",
+    "clean": "pnpm -r exec rm -rf dist node_modules .turbo"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.1",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "name": "better-auth-sentinel",
+  "version": "0.1.0",
+  "description": "Open-source, locally-run abuse and threat protection for Better Auth — credential-stuffing, velocity/rate-limiting, bot, disposable-email, compromised-password (Have I Been Pwned), geo-block, impossible-travel, suspicious-IP and stale-account detectors, plus proof-of-work challenges. A drop-in alternative to the paid @better-auth/infra sentinel() plugin, with no hosted decision API. Emits security_* audit events into the companion `better-auth-audit` pipeline.",
+  "license": "(MIT OR Apache-2.0)",
+  "author": "Ryan Stankye <ryan.stankye@gmail.com>",
+  "type": "module",
+  "keywords": [
+    "better-auth",
+    "sentinel",
+    "security",
+    "rate-limit",
+    "bot-detection",
+    "abuse-prevention",
+    "credential-stuffing",
+    "proof-of-work",
+    "redis",
+    "valkey"
+  ],
+  "files": [
+    "dist",
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
+  ],
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./client": {
+      "import": {
+        "types": "./dist/client.d.ts",
+        "default": "./dist/client.js"
+      },
+      "require": {
+        "types": "./dist/client.d.cts",
+        "default": "./dist/client.cjs"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "better-auth": ">=1.2.0",
+    "zod": "^3.24.1 || ^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.0",
+    "better-auth": "1.6.22",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8",
+    "zod": "^3.24.1"
+  }
+}
